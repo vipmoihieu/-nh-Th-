@@ -62,7 +62,16 @@ export const Sidebar: React.FC<SidebarProps> = ({ state, setState, onGenerate })
           <h2 className="text-sm font-bold text-slate-800 uppercase tracking-wider">1. Tải ảnh lên</h2>
           <div 
             onClick={() => fileInputRef.current?.click()}
-            className="border-2 border-dashed border-blue-200 rounded-xl p-4 flex flex-col items-center justify-center cursor-pointer hover:bg-blue-50 transition-colors relative overflow-hidden group bg-slate-50"
+            onKeyDown={(event) => {
+              if (event.key === 'Enter' || event.key === ' ') {
+                event.preventDefault();
+                fileInputRef.current?.click();
+              }
+            }}
+            role="button"
+            tabIndex={0}
+            aria-label={state.originalImage ? 'Đổi ảnh chân dung' : 'Chọn ảnh chân dung'}
+            className="border-2 border-dashed border-blue-200 rounded-xl p-4 flex flex-col items-center justify-center cursor-pointer hover:bg-blue-50 transition-colors relative overflow-hidden group bg-slate-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2"
           >
              {state.originalImage ? (
                 <div className="relative w-full">
